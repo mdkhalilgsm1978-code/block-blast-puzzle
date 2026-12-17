@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Block Blast Puzzle</title><link rel="stylesheet" href="/src/style.css"></head>
+<body>
+<div id="app">
+ <header><div class="logo">🧩 BLOCK<span>BLAST</span></div><div class="pills"><div class="pill">🏆 <b id="best">0</b></div><div class="pill gold">🪙 <b id="coins">0</b></div><button id="mute" class="iconbtn">🔊</button></div></header>
+ <div id="scorebar"><div><small>SCORE</small><div id="score">0</div></div><div id="combo"></div><button id="freeCoins" class="btn gold">🎬 FREE +100 🪙</button></div>
+ <div id="boardWrap"><div id="board"></div><div id="floaters"></div></div>
+ <div id="tray"></div>
+ <div class="row"><button id="newGame" class="btn">↻ New Game</button></div>
+ <p class="hint">Drag a block onto the board. Fill a full row or column to blast it!</p>
+</div>
+<div id="over" class="overlay hidden"><div class="card"><h1>GAME OVER</h1><p>Score <b id="finalScore">0</b> · Best <b id="finalBest">0</b></p>
+<button id="revive" class="btn gold big">🎬 REVIVE — Watch Ad</button>
+<button id="again" class="btn big">▶ Play Again</button></div></div>
+<div id="dragGhost"></div>
+<!-- Adsterra 320x50 fallback (same placement as Sheru/Turbo — create dedicated placement later) -->
+<div id="adsterraBanner" class="adsterra-banner" aria-label="Advertisement">
+<script>atOptions={'key':'4532a4d857b9af4a476b45d4eafb090d','format':'iframe','height':50,'width':320,'params':{}};</script>
+<script src="https://www.highperformanceformat.com/4532a4d857b9af4a476b45d4eafb090d/invoke.js"></script>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>

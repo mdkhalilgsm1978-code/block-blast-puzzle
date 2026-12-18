@@ -144,8 +144,19 @@ function spawnParticles(clearCells){
 function floater(t,cls=''){const f=document.createElement('div');f.className='floater '+cls;f.textContent=t;$('floaters').appendChild(f);setTimeout(()=>f.remove(),1000);}
 
 /* ---------------- screens / modes ---------------- */
-function hideOverlays(){['over','win','fail','levels','menu','settings'].forEach(id=>$(id).classList.add('hidden'));}
-function showMenu(){hideOverlays();$('menu').classList.remove('hidden');adsOnScreen('menu');render();}
+const OVERLAY_IDS=['over','win','fail','levels','menu','settings'];
+/* v1.3.1 overlap fix: while ANY overlay (home/levels/settings/popup) is
+   open the game screen is removed from display entirely, so it can never
+   show through behind a menu. Called after every overlay show/hide. */
+function syncScreenState(){
+ const anyOpen=OVERLAY_IDS.some(id=>!$(id).classList.contains('hidden'));
+ document.body.classList.toggle('overlay-open',anyOpen);
+ $('app').classList.toggle('hidden',anyOpen);
+ if(anyOpen){ghost.style.display='none';clearPreview();}
+}
+function showOverlay(id){$(id).classList.remove('hidden');syncScreenState();}
+function hideOverlays(){OVERLAY_IDS.forEach(id=>$(id).classList.add('hidden'));syncScreenState();}
+function showMenu(){hideOverlays();showOverlay('menu');adsOnScreen('menu');render();}
 function startEndless(){mode='endless';curDef=null;board=emptyBoard();score=0;combo=0;revived=false;linesCleared=0;
  pieces=[randomPiece(),randomPiece(),randomPiece()];
  hideOverlays();adsOnScreen('game');render();}
@@ -173,7 +184,7 @@ function renderLevelGrid(){
   grid.appendChild(b);});
  const next=grid.querySelector('.lvl.next');if(next)setTimeout(()=>next.scrollIntoView({block:'center'}),50);
 }
-function showLevels(){hideOverlays();renderLevelGrid();$('levels').classList.remove('hidden');adsOnScreen('levels');render();}
+function showLevels(){hideOverlays();renderLevelGrid();showOverlay('levels');adsOnScreen('levels');render();}
 
 /* ---------------- win / fail / game over ---------------- */
 function countFinish(){if(!finishCounted){finishCounted=true;noteRaceFinished();}}
@@ -186,30 +197,30 @@ function levelWin(){
  $('winStars').innerHTML=[1,2,3].map(i=>`<span class="winStar${i<=stars?' on':''}" style="animation-delay:${i*0.25}s">★</span>`).join('');
  $('winInfo').innerHTML=`Score <b>${score}</b> · Lines <b>${linesCleared}</b> · Moves left <b>${movesLeft}</b><br>+<b>${reward}</b> coins`;
  $('nextLevel').innerHTML=curDef.n===TOTAL_LEVELS?'<img src="/assets/icon-crown.webp">Levels':'<img src="/assets/icon-play.webp">Next Level '+(curDef.n+1);
- countFinish();$('win').classList.remove('hidden');render();}
+ countFinish();showOverlay('win');render();}
 function levelFail(reason){
  audio.over();countFinish();
  $('failInfo').innerHTML=`${reason}<br>Goal: <b>${goalText(curDef)}</b><br>Score <b>${score}</b> · Lines <b>${linesCleared}</b>`;
  $('failRevive').disabled=levelRevived;
  $('failRevive').innerHTML=levelRevived?'REVIVE USED':'<img src="/assets/icon-heart.webp">+5 MOVES — Watch Ad';
- $('fail').classList.remove('hidden');updateAdButtons();}
+ showOverlay('fail');updateAdButtons();}
 async function levelRevive(){if(levelRevived)return;
  if(!rewardedReady()){floater('Ad loading…');return;}
  if(await showRewarded(false)){levelRevived=true;movesLeft+=5;
   for(let r=N-3;r<N;r++)board[r].fill(0);
   if(isGameOver(board,pieces))pieces=[randomPiece(),randomPiece(),randomPiece()];
-  $('fail').classList.add('hidden');render();floater('❤️ +5 MOVES!');}}
+  $('fail').classList.add('hidden');syncScreenState();render();floater('❤️ +5 MOVES!');}}
 function gameOver(){audio.over();noteRaceFinished();
  $('finalScore').textContent=score;$('finalBest').textContent=best;
  $('revive').disabled=revived;$('revive').innerHTML=revived?'REVIVE USED':'<img src="/assets/icon-heart.webp">REVIVE — Watch Ad';
- $('over').classList.remove('hidden');updateAdButtons();}
+ showOverlay('over');updateAdButtons();}
 async function revive(){if(revived)return;
  if(!rewardedReady()){floater('Ad loading…');return;}
  if(await showRewarded(false)){revived=true;
   // clear a 3x3-ish space: remove bottom 3 rows so play can continue
   for(let r=N-3;r<N;r++)board[r].fill(0);
   if(isGameOver(board,pieces))pieces=[randomPiece(),randomPiece(),randomPiece()];
-  $('over').classList.add('hidden');render();floater('❤️ REVIVED!');}}
+  $('over').classList.add('hidden');syncScreenState();render();floater('❤️ REVIVED!');}}
 function updateAdButtons(){const r=rewardedReady();
  $('freeCoins').disabled=!r;$('freeCoins').innerHTML=r?'<img src="/assets/icon-gift.webp">FREE +100':'FREE COINS…';
  if(!$('over').classList.contains('hidden')&&!revived)$('revive').disabled=!r;
@@ -244,9 +255,9 @@ function syncSettings(){
  $('vibrationToggle').innerHTML='<span>Vibration: '+(vibration?'ON':'OFF')+'</span>';}
 $('mute').onclick=()=>{audio.toggleMute();syncSettings();};
 $('menuMute').onclick=()=>{audio.init();audio.toggleMute();syncSettings();};
-$('settingsBtn').onclick=()=>{syncSettings();$('settings').classList.remove('hidden');};
-$('menuSettings').onclick=()=>{syncSettings();$('settings').classList.remove('hidden');};
-$('closeSettings').onclick=()=>$('settings').classList.add('hidden');
+$('settingsBtn').onclick=()=>{syncSettings();showOverlay('settings');};
+$('menuSettings').onclick=()=>{syncSettings();showOverlay('settings');};
+$('closeSettings').onclick=()=>{$('settings').classList.add('hidden');syncScreenState();};
 $('soundToggle').onclick=()=>{audio.toggleMute();syncSettings();};
 $('musicToggle').onclick=()=>{audio.init();audio.toggleMusic();syncSettings();};
 $('vibrationToggle').onclick=()=>{vibration=!vibration;localStorage.setItem('bb-vibration',vibration?'1':'0');syncSettings();buzz(20);};

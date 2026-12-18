@@ -1,4 +1,4 @@
-/* Block Blast Puzzle v1.3.2 — premium UI design system (spec 2026-12-18)
+/* Block Blast Puzzle v1.3.3 — premium UI design system (spec 2026-12-18)
    v1.3.1: overlays fully opaque + game UI hidden while any overlay open
    (screenshot fix: home was transparent over the game screen)
    bg #140B33 · panel #2A1B6B · gold border #E8B84A · radius 28
@@ -155,8 +155,8 @@ body.overlay-open #app{display:none!important}
 .levelsHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .levelsHead h1{font-size:30px;margin:0}
 #levelsHint{margin:8px 0 4px}
-#levelGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow-y:auto;touch-action:pan-y;padding:8px 2px 12px;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity}
-.lvl{aspect-ratio:.92;border-radius:18px;border:2px solid rgba(255,255,255,.45);border-bottom:4px solid rgba(0,0,0,.45);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 7px 14px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 rgba(0,0,0,.35);font-family:inherit;scroll-snap-align:center;transition:transform .06s}
+#levelGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;padding:8px 2px 12px;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity}
+.lvl{min-width:0;padding:4px 2px;overflow:hidden;aspect-ratio:.92;border-radius:18px;border:2px solid rgba(255,255,255,.45);border-bottom:4px solid rgba(0,0,0,.45);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 7px 14px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 rgba(0,0,0,.35);font-family:inherit;scroll-snap-align:center;transition:transform .06s}
 .lvl b{font-size:21px;line-height:1.05}.lvl small{font-size:12px;font-weight:700}
 .lvl:nth-child(5n+1){background:linear-gradient(180deg,#FF8FA3,#E83E5F)}
 .lvl:nth-child(5n+2){background:linear-gradient(180deg,#FFC46B,#F08C00)}

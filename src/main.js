@@ -78,7 +78,7 @@ function newGame(){board=emptyBoard();score=0;combo=0;revived=false;
  $('over').classList.add('hidden');render();}
 function gameOver(){audio.over();noteRaceFinished();
  $('finalScore').textContent=score;$('finalBest').textContent=best;
- $('revive').disabled=revived;$('revive').textContent=revived?'🎬 REVIVE USED':'🎬 REVIVE — Watch Ad';
+ $('revive').disabled=revived;$('revive').innerHTML=revived?'REVIVE USED':'<img src="/assets/icon-heart.webp">REVIVE — Watch Ad';
  $('over').classList.remove('hidden');updateAdButtons();}
 async function revive(){if(revived)return;
  if(!rewardedReady()){floater('Ad loading…');return;}
@@ -88,14 +88,19 @@ async function revive(){if(revived)return;
   if(isGameOver(board,pieces))pieces=[randomPiece(),randomPiece(),randomPiece()];
   $('over').classList.add('hidden');render();floater('❤️ REVIVED!');}}
 function updateAdButtons(){const r=rewardedReady();
- $('freeCoins').disabled=!r;$('freeCoins').textContent=r?'🎬 FREE +100 🪙':'🎬 FREE COINS…';
+ $('freeCoins').disabled=!r;$('freeCoins').innerHTML=r?'<img src="/assets/icon-gift.webp">FREE +100':'FREE COINS…';
  if(!$('over').classList.contains('hidden')&&!revived)$('revive').disabled=!r;}
 onAdsChange(updateAdButtons);
-$('freeCoins').onclick=async()=>{audio.init();if(await showRewarded(false)){coins+=100;save();render();audio.coin();floater('+100 🪙');}};
+$('freeCoins').onclick=async()=>{audio.init();if(await showRewarded(false)){coins+=100;save();render();audio.coin();floater('+100 COINS');}};
 $('revive').onclick=revive;
 $('again').onclick=async()=>{await maybeShowInterstitial();newGame();};
 $('newGame').onclick=()=>{audio.init();audio.startMusic();newGame();};
-$('mute').onclick=()=>{$('mute').textContent=audio.toggleMute()?'🔇':'🔊';};
-if(audio.muted)$('mute').textContent='🔇';
+function syncMute(){$('mute').classList.toggle('off',audio.muted);$('soundToggle').textContent='Sound: '+(audio.muted?'OFF':'ON');}
+$('mute').onclick=()=>{audio.toggleMute();syncMute();};syncMute();
+$('settingsBtn').onclick=()=>$('settings').classList.remove('hidden');
+$('closeSettings').onclick=()=>$('settings').classList.add('hidden');
+$('soundToggle').onclick=()=>{audio.toggleMute();syncMute();};
+$('playBtn').onclick=()=>{audio.init();audio.startMusic();$('menu').classList.add('hidden');};
+$('menuFree').onclick=async()=>{audio.init();if(await showRewarded(false)){coins+=100;save();render();audio.coin();}};
 addEventListener('pointerdown',()=>{audio.init();audio.startMusic();},{once:true});
 newGame();

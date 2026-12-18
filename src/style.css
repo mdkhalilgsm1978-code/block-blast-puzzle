@@ -1,5 +1,5 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-body{margin:0;font-family:system-ui,'Segoe UI',Roboto,sans-serif;color:#fff;min-height:100dvh;background:radial-gradient(900px 600px at 20% -10%,#3b2a8f,transparent),radial-gradient(800px 600px at 110% 10%,#0e5a8a,transparent),linear-gradient(160deg,#141b3d,#1d1145 60%,#101736);overflow-x:hidden;touch-action:none}
+body{margin:0;font-family:system-ui,'Segoe UI',Roboto,sans-serif;color:#fff;min-height:100dvh;background:#0b0f2e url('/assets/bg.webp') center/cover fixed no-repeat;overflow-x:hidden;touch-action:none}
 #app{max-width:480px;margin:0 auto;padding:10px 14px 70px}
 header{display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;font-size:24px;letter-spacing:1px;text-shadow:0 3px 0 rgba(0,0,0,.35)}.logo span{color:#ffd23f;margin-left:6px}
@@ -35,3 +35,27 @@ header{display:flex;justify-content:space-between;align-items:center}
 @keyframes floatUp{to{transform:translate(-50%,-70px);opacity:0}}
 .adsterra-banner{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:320px;height:50px;z-index:40;display:none}
 .adsterra-banner.is-visible{display:block}.adsterra-banner.is-offscreen{display:none}
+
+.logoimg{height:64px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.pill{display:flex;align-items:center;gap:4px;background:linear-gradient(180deg,rgba(60,40,120,.85),rgba(20,16,60,.9));border:2px solid rgba(255,210,63,.55);box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35);font-weight:900}
+.pill img{width:24px;height:24px}
+.iconbtn{background:linear-gradient(180deg,#5b4bc4,#2c1e7a);border:2px solid rgba(255,255,255,.4);box-shadow:0 4px 0 rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:4px}
+.iconbtn img{width:26px;height:26px}.iconbtn.off{filter:grayscale(1);opacity:.55}
+#scorebar{background:linear-gradient(180deg,rgba(70,45,160,.75),rgba(25,18,70,.85));border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:8px 14px;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.3)}
+#score{text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 18px rgba(80,180,255,.7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid rgba(255,255,255,.45);border-bottom:6px solid #1e40af;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.55);text-shadow:0 2px 0 rgba(0,0,0,.3);letter-spacing:.5px}
+.btn img{width:28px;height:28px}
+.btn.green{background:linear-gradient(180deg,#7CFC66,#22b84a 55%,#128a36);border-bottom-color:#0a5c24;font-size:22px}
+.btn.gold{border-bottom-color:#b45309}
+#board{background:linear-gradient(180deg,rgba(35,25,95,.92),rgba(12,10,45,.95));border:3px solid rgba(255,210,63,.5);border-radius:24px;box-shadow:0 22px 45px rgba(0,0,0,.6),0 0 35px rgba(120,80,255,.35),inset 0 3px 0 rgba(255,255,255,.3)}
+.cell{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.08)}
+.cell.filled,.piece .b{position:relative;background-image:linear-gradient(145deg,rgba(255,255,255,.65),rgba(255,255,255,0) 45%,rgba(0,0,0,.28))!important;border:2px solid rgba(255,255,255,.45);box-shadow:inset 0 4px 0 rgba(255,255,255,.65),inset 0 -6px 0 rgba(0,0,0,.3),0 5px 8px rgba(0,0,0,.45)}
+#tray{background:linear-gradient(180deg,rgba(70,45,160,.65),rgba(20,14,60,.85));border:2px solid rgba(255,255,255,.25);border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.3)}
+.slot{background:rgba(0,0,0,.22);border-radius:18px;margin:0 5px;border:1px solid rgba(255,255,255,.12)}
+.card{background:linear-gradient(180deg,rgba(88,55,190,.96),rgba(28,18,80,.97));border:3px solid rgba(255,210,63,.65);border-radius:32px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 45px rgba(150,90,255,.45),inset 0 3px 0 rgba(255,255,255,.35)}
+.mascot{width:170px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55));animation:bob 2s ease-in-out infinite}
+.mascot.small{width:110px}.menuLogo{width:100%;max-width:300px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.menuCard .mascot{width:150px;margin-top:-18px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.overlay{background:rgba(5,5,30,.55);backdrop-filter:blur(3px)}
+.hint{color:#ffe9a8;font-weight:700;text-shadow:0 2px 4px #000}

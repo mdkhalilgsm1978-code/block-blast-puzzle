@@ -3,16 +3,27 @@
 <div id="app">
  <header><img class="logoimg" src="/assets/logo.webp" alt="Block Blast"><div class="pills"><div class="pill"><img src="/assets/icon-trophy.webp"><b id="best">0</b></div><div class="pill gold"><img src="/assets/icon-coin.webp"><b id="coins">0</b></div><button id="mute" class="iconbtn"><img src="/assets/icon-sound.webp"></button><button id="settingsBtn" class="iconbtn"><img src="/assets/icon-gear.webp"></button></div></header>
  <div id="scorebar"><div><small>SCORE</small><div id="score">0</div></div><div id="combo"></div><button id="freeCoins" class="btn gold"><img src="/assets/icon-gift.webp">FREE +100</button></div>
+ <div id="goalbar" class="hidden"><div class="goalTop"><b id="goalTitle">LEVEL 1</b><span id="goalText"></span><b id="movesLeft"></b></div><div class="goalTrack"><div id="goalFill"></div></div><div class="goalStats"><span id="goalScore"></span><span id="goalLines"></span></div></div>
  <div id="boardWrap"><div id="board"></div><div id="floaters"></div></div>
  <div id="tray"></div>
- <div class="row"><button id="newGame" class="btn"><img src="/assets/icon-bolt.webp">New Game</button></div>
+ <div class="row navrow"><button id="homeBtn" class="btn small">🏠 Home</button><button id="newGame" class="btn small"><img src="/assets/icon-bolt.webp"><span id="newGameLabel">New Game</span></button><button id="levelsBtn" class="btn small"><img src="/assets/icon-crown.webp">Levels</button></div>
  <p class="hint">Drag a block onto the board. Fill a full row or column to blast it!</p>
 </div>
 <div id="over" class="overlay hidden"><div class="card"><img class="mascot" src="/assets/mascot.webp"><h1>GAME OVER</h1><p>Score <b id="finalScore">0</b> · Best <b id="finalBest">0</b></p>
 <button id="revive" class="btn gold big"><img src="/assets/icon-heart.webp">REVIVE — Watch Ad</button>
-<button id="again" class="btn big green"><img src="/assets/icon-play.webp">Play Again</button></div></div>
-<div id="menu" class="overlay"><div class="card menuCard"><img class="menuLogo" src="/assets/logo.webp"><img class="mascot" src="/assets/mascot.webp"><button id="playBtn" class="btn big green"><img src="/assets/icon-play.webp">PLAY</button><button id="menuFree" class="btn gold big"><img src="/assets/icon-gift.webp">FREE +100 COINS</button><p class="hint">Drag blocks • Fill rows & columns • Blast combos!</p></div></div>
-<div id="settings" class="overlay hidden"><div class="card"><img class="mascot small" src="/assets/mascot.webp"><h1>SETTINGS</h1><button id="soundToggle" class="btn big">Sound: ON</button><button id="closeSettings" class="btn big green">Done</button></div></div>
+<button id="again" class="btn big green"><img src="/assets/icon-play.webp">Play Again</button>
+<button id="overHome" class="btn big">🏠 Home</button></div></div>
+<div id="win" class="overlay hidden"><div class="card"><img class="mascot" src="/assets/mascot.webp"><h1 id="winTitle">LEVEL COMPLETE!</h1><div id="winStars" class="winStars"></div><p id="winInfo"></p>
+<button id="nextLevel" class="btn big green"><img src="/assets/icon-play.webp">Next Level</button>
+<button id="winReplay" class="btn big">↻ Replay</button>
+<button id="winLevels" class="btn big"><img src="/assets/icon-crown.webp">Levels</button></div></div>
+<div id="fail" class="overlay hidden"><div class="card"><img class="mascot" src="/assets/mascot.webp"><h1>LEVEL FAILED</h1><p id="failInfo"></p>
+<button id="failRevive" class="btn gold big"><img src="/assets/icon-heart.webp">+5 MOVES — Watch Ad</button>
+<button id="failRetry" class="btn big green"><img src="/assets/icon-play.webp">Try Again</button>
+<button id="failLevels" class="btn big"><img src="/assets/icon-crown.webp">Levels</button></div></div>
+<div id="levels" class="overlay hidden"><div class="card levelsCard"><div class="levelsHead"><button id="levelsBack" class="iconbtn">‹</button><h1>LEVELS</h1><div class="pill gold">★ <b id="levelsStars">0</b>/150</div></div><p class="hint" id="levelsHint">Finish a level to unlock the next one!</p><div id="levelGrid"></div></div></div>
+<div id="menu" class="overlay"><div class="card menuCard"><img class="menuLogo" src="/assets/logo.webp"><img class="mascot" src="/assets/mascot.webp"><div class="pill gold menuProgress" id="menuProgress">★ 0/150 · Level 1</div><button id="menuLevels" class="btn big green"><img src="/assets/icon-crown.webp">LEVELS</button><button id="playBtn" class="btn big"><img src="/assets/icon-play.webp">ENDLESS</button><button id="menuFree" class="btn gold big"><img src="/assets/icon-gift.webp">FREE +100 COINS</button><p class="hint">Drag blocks • Fill rows &amp; columns • Blast combos!</p></div></div>
+<div id="settings" class="overlay hidden"><div class="card"><img class="mascot small" src="/assets/mascot.webp"><h1>SETTINGS</h1><button id="soundToggle" class="btn big">Sound: ON</button><button id="settingsHome" class="btn big">🏠 Home</button><button id="closeSettings" class="btn big green">Done</button></div></div>
 <div id="dragGhost"></div>
 <!-- Adsterra 320x50 fallback (same placement as Sheru/Turbo — create dedicated placement later) -->
 <div id="adsterraBanner" class="adsterra-banner" aria-label="Advertisement">

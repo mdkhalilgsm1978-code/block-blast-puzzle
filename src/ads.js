@@ -7,7 +7,7 @@ import { audio } from './audio.js';
 const GAME_ID = '800540223'; // TODO: create Unity dashboard project 'Block Blast Puzzle', paste Game ID here
 const TEST_MODE = false;
 const PLACEMENTS = { banner:'BP_Banner_Android', rewarded:'BP_Rewarded_Android', interstitial:'BP_Interstitial_Android' };
-const MENU_SCREENS = new Set(['menu','game','settings']);
+const MENU_SCREENS = new Set(['menu','game','settings','levels']);
 const KEY='block-blast-ads-games-finished';
 let plugin=null, native=false, initialized=false, initPromise=null, attempts=0;
 let ready={rewarded:false,interstitial:false}, bannerWanted=false, bannerShown=false, rewardedThisFinish=false;

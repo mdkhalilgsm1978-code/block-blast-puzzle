@@ -1,17 +1,25 @@
 name: Build & Release Android APK
 on:
   workflow_dispatch:
-    inputs: {version: {description: Version, required: true, default: '1.0.0'}}
-permissions: {contents: write}
+    inputs:
+      version:
+        description: Version
+        required: true
+        default: '1.2.1'
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: '20'}
+        with:
+          node-version: '20'
       - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '17'}
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Install deps (plugin first, Turbo lesson)
         run: |
           npm install ./plugins/unity-ads
@@ -23,20 +31,22 @@ jobs:
           npx cap sync android
           # portrait + ad permissions
           sed -i 's/android:screenOrientation="[^"]*"/android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml || true
-          grep -q AD_ID android/app/src/main/AndroidManifest.xml || sed -i 's|</manifest>|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><uses-permission android:name="com.google.android.gms.permission.AD_ID"/></manifest>|' android/app/src/main/AndroidManifest.xml
-      - name: Decode keystore (KEYSTORE_HEX secret, same as Turbo)
-        env: {KEYSTORE_HEX: "${{ secrets.KEYSTORE_HEX }}"}
+          grep -q AD_ID android/app/src/main/AndroidManifest.xml || sed -i 's|</manifest>|<uses-permission android:name="android.permission.AD_ID" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
+      - name: Require fixed signing keystore
         run: |
-          if [ -n "$KEYSTORE_HEX" ]; then echo "$KEYSTORE_HEX" | xxd -r -p > /tmp/release.keystore; echo "keystore decoded"; else echo "no KEYSTORE_HEX - debug signing"; fi
-      - name: Gradle assemble
+          if [ ! -f signing/debug.keystore ]; then echo "Missing signing/debug.keystore in repo - upload it first (fixed keystore for consistent updates)"; exit 1; fi
+          cp signing/debug.keystore /tmp/release.keystore
+          echo "keystore present"
+      - name: Gradle assembleRelease
         env:
           VERSION_NAME: "${{ inputs.version }}"
         run: |
           export VERSION_CODE=$(echo "${{ inputs.version }}" | awk -F. '{print $1*10000+$2*100+$3}')
-          cd android && ./gradlew assembleDebug --stacktrace
+          cd android && ./gradlew assembleRelease --stacktrace
       - name: Publish release
-        env: {GH_TOKEN: "${{ github.token }}"}
+        env:
+          GH_TOKEN: "${{ github.token }}"
         run: |
           APK=$(find android/app/build/outputs -name '*.apk' | head -1)
           cp "$APK" "BlockBlast-v${{ inputs.version }}.apk"
-          gh release create "v${{ inputs.version }}" "BlockBlast-v${{ inputs.version }}.apk" --title "Block Blast Puzzle v${{ inputs.version }}" --notes "Test build - publish only after Tanvir OK" || gh release upload "v${{ inputs.version }}" "BlockBlast-v${{ inputs.version }}.apk" --clobber
+          gh release create "v${{ inputs.version }}" "BlockBlast-v${{ inputs.version }}.apk" --title "Block Blast v${{ inputs.version }}" --notes "Fixed signing/debug.keystore release build. Install APK to update."

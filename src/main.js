@@ -126,7 +126,7 @@ function endDrag(){removeEventListener('pointermove',moveDrag);ghost.style.displ
  clearCells.forEach(i=>cells[i].classList.add('clearing'));
  spawnParticles(clearCells);
  const power=res.lines+combo;
- floater(power>=5?'Amazing!':power>=4?'Awesome!':power>=3?'Great!':'Good!','comboWord');
+ const word=power>=6?'Marvelous!':power>=5?'Amazing!':power>=4?'Awesome!':power>=3?'Great!':power>=2?'Wow!':'Good!';floater(word,'comboWord');if(word!=='Good!')audio.voice(word.slice(0,-1).toLowerCase());
  buzz(res.lines>1?45:25);
  if(res.lines>1||combo>=2){const w=$('boardWrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
  setTimeout(()=>{animating=false;finish();},260);}

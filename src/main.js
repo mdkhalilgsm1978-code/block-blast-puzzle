@@ -59,8 +59,9 @@ function render(){
   if(p){slot.appendChild(pieceEl(p,i));} trayEl.appendChild(slot);});
  updateAdButtons();
 }
-function pieceEl(p,idx,cell=30){
+function pieceEl(p,idx,cell=null){
  const rows=Math.max(...p.shape.map(s=>s[0]))+1,cols=Math.max(...p.shape.map(s=>s[1]))+1;
+ if(cell==null)cell=Math.min(26,Math.floor(88/Math.max(rows,cols))); // tray pieces always fit their slot
  const el=document.createElement('div');el.className='piece'+(anyPlacement(board,p.shape)?'':' dead');
  el.style.gridTemplateColumns=`repeat(${cols},${cell}px)`;
  const set=new Set(p.shape.map(s=>s.join(',')));

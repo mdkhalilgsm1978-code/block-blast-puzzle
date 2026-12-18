@@ -1,4 +1,4 @@
-/* Block Blast Puzzle v1.3.1 — premium UI design system (spec 2026-12-18)
+/* Block Blast Puzzle v1.3.2 — premium UI design system (spec 2026-12-18)
    v1.3.1: overlays fully opaque + game UI hidden while any overlay open
    (screenshot fix: home was transparent over the game screen)
    bg #140B33 · panel #2A1B6B · gold border #E8B84A · radius 28
@@ -17,7 +17,7 @@ button{font-family:inherit}
 .hint{text-align:center;color:#C9BFF0;font-weight:600;font-size:14px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
 
 /* ---------- layout ---------- */
-#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(66px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top)) 14px calc(58px + env(safe-area-inset-bottom));display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 /* game screen fully removed while home/levels/settings/popup is open —
    belt-and-braces with the opaque overlay backgrounds below */
 body.overlay-open #app{display:none!important}
@@ -25,13 +25,13 @@ body.overlay-open #app{display:none!important}
 
 /* ---------- top bar ---------- */
 #topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.logoimg{height:52px;width:auto;min-width:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.logoimg{height:44px;width:auto;min-width:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .topActions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
 .pill{display:inline-flex;align-items:center;gap:5px;background:#2A1B6B;border:2px solid #E8B84A;border-radius:999px;color:#fff;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.25)}
-.pill.stat{height:44px;padding:0 12px;font-size:16px}
+.pill.stat{height:40px;padding:0 12px;font-size:16px}
 .pill.stat img{width:24px;height:24px}
 .pill.gold{color:#FFD54A}
-.iconbtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:linear-gradient(180deg,#4C8DFF,#2554D6);border:2px solid rgba(255,255,255,.45);border-bottom:4px solid #173A96;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer;color:#fff;font-size:26px;font-weight:700;line-height:1;transition:transform .06s}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:linear-gradient(180deg,#4C8DFF,#2554D6);border:2px solid rgba(255,255,255,.45);border-bottom:4px solid #173A96;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer;color:#fff;font-size:26px;font-weight:700;line-height:1;transition:transform .06s}
 .iconbtn img{width:26px;height:26px;pointer-events:none}
 .iconbtn:active{transform:translateY(3px);border-bottom-width:1px}
 .iconbtn.off{filter:grayscale(1);opacity:.55}
@@ -55,24 +55,28 @@ body.overlay-open #app{display:none!important}
 .btn.gold.pulse:active{animation:none;transform:translateY(3px)}
 
 /* ---------- score + goal cards ---------- */
-#scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;padding:10px 16px}
+#scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;padding:6px 14px}
+#freeCoins{min-height:44px;padding:8px 14px}
 .scoreBox small{color:#C9BFF0;letter-spacing:2px;font-size:12px;font-weight:700}
-#score{font-size:36px;font-weight:700;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+#score{font-size:28px;font-weight:700;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.45)}
 #combo{font-weight:700;color:#FFD54A;font-size:19px;text-align:center;text-shadow:0 2px 8px rgba(255,180,0,.6);flex:1;min-width:0}
-#goalbar{padding:12px 16px;margin:0 0 10px}
+#goalbar{padding:8px 14px;margin:0 0 6px}
 .goalTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .goalLeft{display:flex;flex-direction:column;min-width:0}
-#goalTitle{color:#FFD54A;letter-spacing:1.5px;font-size:18px;line-height:1.15}
-#goalText{color:#C9BFF0;font-size:15px;font-weight:600}
+#goalTitle{color:#FFD54A;letter-spacing:1.5px;font-size:16px;line-height:1.15}
+#goalText{color:#C9BFF0;font-size:13px;font-weight:600}
 .movesPill{background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;white-space:nowrap;font-size:16px}
 .movesPill.low{color:#FF8A8A;border-color:#FF8A8A;animation:lowPulse .6s ease-in-out infinite}
 @keyframes lowPulse{50%{transform:scale(1.08)}}
-.goalTrack{position:relative;height:22px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.25);border-radius:999px;margin-top:10px;overflow:hidden}
+.goalTrack{position:relative;height:16px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.25);border-radius:999px;margin-top:6px;overflow:hidden}
 #goalFill{height:100%;width:0;border-radius:999px;background:linear-gradient(180deg,#FFD54A,#F59E0B);box-shadow:inset 0 3px 0 rgba(255,255,255,.6);transition:width .35s ease}
 #goalProgressText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75)}
 
 /* ---------- board ---------- */
-#boardWrap{position:relative}
+#boardWrap{position:relative;display:flex;justify-content:center;align-items:center;flex:1;min-height:0}
+/* board shrinks on short screens so tray+nav+banner always fit (v1.3.2) */
+#board{width:min(calc(100vw - 28px),452px,calc(100dvh - 424px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#app:has(#goalbar.hidden) #board{width:min(calc(100vw - 28px),452px,calc(100dvh - 342px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 #boardWrap.shake{animation:shake .35s ease}
 @keyframes shake{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,-1px)}80%{transform:translate(4px,1px)}}
 #board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#2A1B6B;border:2px solid #E8B84A;border-radius:28px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.18)}
@@ -92,17 +96,17 @@ body.overlay-open #app{display:none!important}
 @keyframes floatUp{to{transform:translate(-50%,-72px);opacity:0}}
 
 /* ---------- tray ---------- */
-#tray{display:flex;gap:10px;align-items:stretch;min-height:128px;margin-top:12px}
-.slot{flex:1;display:flex;justify-content:center;align-items:center;background:rgba(20,11,51,.72);border:2px solid rgba(232,184,74,.45);border-radius:28px;padding:10px 4px;box-shadow:inset 0 3px 10px rgba(0,0,0,.5)}
-.piece{display:grid;gap:3px;cursor:grab;touch-action:none;padding:8px}
+#tray{display:flex;gap:8px;align-items:stretch;height:96px;min-height:96px;margin-top:8px}
+.slot{flex:1;min-width:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:rgba(20,11,51,.72);border:2px solid rgba(232,184,74,.45);border-radius:24px;padding:4px 2px;box-shadow:inset 0 3px 10px rgba(0,0,0,.5)}
+.piece{display:grid;gap:3px;cursor:grab;touch-action:none;padding:6px}
 .piece .b{border-radius:8px;border:2px solid rgba(255,255,255,.45);background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%,rgba(0,0,0,.25))!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.3),0 4px 7px rgba(0,0,0,.4)}
 .piece.dead{opacity:.35;filter:grayscale(.7)}
 #dragGhost{position:fixed;pointer-events:none;z-index:200;display:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
 #dragGhost .piece{padding:0}
 
 /* ---------- bottom nav: equal width, safe-area aware ---------- */
-.navrow{display:flex;gap:8px;margin-top:12px;margin-bottom:12px}
-.btn.nav{flex:1;min-width:0;min-height:56px;padding:10px 6px;font-size:16px}
+.navrow{display:flex;gap:8px;margin-top:8px;margin-bottom:0}
+.btn.nav{flex:1;min-width:0;min-height:52px;padding:10px 6px;font-size:16px}
 .btn.nav img{width:24px;height:24px}
 .navIcon{font-size:24px;line-height:1}
 
@@ -112,7 +116,7 @@ body.overlay-open #app{display:none!important}
    baked in darkened under a solid #140B33 base. Z-order: menu/levels 100,
    banner 105 (sits in the reserved bottom strip), popups 110, settings
    120, drag ghost 200. */
-.overlay{position:fixed;inset:0;background-color:#140B33;background-image:linear-gradient(rgba(20,11,51,.78),rgba(20,11,51,.88)),url('/assets/bg.webp');background-size:cover;background-position:center;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;z-index:100;padding:calc(16px + env(safe-area-inset-top)) 16px calc(66px + env(safe-area-inset-bottom))}
+.overlay{position:fixed;inset:0;background-color:#140B33;background-image:linear-gradient(rgba(20,11,51,.78),rgba(20,11,51,.88)),url('/assets/bg.webp');background-size:cover;background-position:center;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;z-index:100;padding:calc(16px + env(safe-area-inset-top)) 16px calc(58px + env(safe-area-inset-bottom))}
 #over,#win,#fail{z-index:110}
 #settings{z-index:120}
 .card{background:#2A1B6B;border:2px solid #E8B84A;border-radius:28px;padding:24px 22px;width:min(380px,100%);max-height:100%;overflow-y:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.2);animation:cardIn .28s cubic-bezier(.2,1.4,.4,1)}
@@ -172,8 +176,10 @@ body.overlay-open #app{display:none!important}
 /* ---------- banner ---------- */
 /* above home/levels (100) so it shows in their reserved 66px bottom
    strip, below popups (110) and settings (120) */
-.adsterra-banner{position:fixed;left:50%;bottom:env(safe-area-inset-bottom);transform:translateX(-50%);width:320px;height:50px;z-index:105;display:none}
-.adsterra-banner.is-visible{display:block}.adsterra-banner.is-offscreen{display:none}
+.adsterra-banner{position:fixed;left:50%;bottom:env(safe-area-inset-bottom);transform:translateX(-50%);width:320px;max-width:100vw;height:50px;z-index:105;overflow:hidden;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.adsterra-banner.is-visible{visibility:visible;pointer-events:auto}
+.adsterra-banner.is-offscreen{visibility:hidden;pointer-events:none}
+.adsterra-banner iframe{border:0;display:block;max-width:100%}
 
 /* ---------- small / short screens + large fonts ---------- */
 @media (max-width:380px){
@@ -192,7 +198,6 @@ body.overlay-open #app{display:none!important}
  .menuCard .mascot{width:104px}
  .btn.menuBtn{min-height:56px;font-size:19px}
  .menuBtns{gap:12px}
- #tray{min-height:104px}
  .logoimg{height:42px}
  #score{font-size:28px}
  .mascot{width:110px}

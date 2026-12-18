@@ -1,1 +1,1 @@
-{"android":{"allowMixedContent":false},"appId":"com.tanvir.blockblast","appName":"Block Blast Puzzle","backgroundColor":"#141b3d","plugins":{"SplashScreen":{"backgroundColor":"#141b3d","launchShowDuration":800,"showSpinner":false}},"webDir":"dist"}
+{"android": {"allowMixedContent": false}, "appId": "com.tanvir.blockblast", "appName": "Block Blast Puzzle", "backgroundColor": "#140B33", "plugins": {"SplashScreen": {"backgroundColor": "#140B33", "launchShowDuration": 800, "showSpinner": false}}, "webDir": "dist"}

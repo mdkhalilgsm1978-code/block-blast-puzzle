@@ -3,6 +3,7 @@ import {TOTAL_LEVELS,PROGRESS_KEY,LEVELS,levelDef,goalText,goalMet,goalProgress,
 import {audio} from './audio.js';
 import {initAds,adsOnScreen,showRewarded,rewardedReady,onAdsChange,noteRaceFinished,maybeShowInterstitial} from './ads.js';
 
+import('@capacitor/status-bar').then(({StatusBar,Style})=>{StatusBar.setOverlaysWebView({overlay:false});StatusBar.setStyle({style:Style.Dark});StatusBar.setBackgroundColor({color:'#24135f'});}).catch(()=>{});
 initAds(); // startup init — Sheru lesson: must be in startup path
 adsOnScreen('menu');
 document.addEventListener('visibilitychange',()=>document.hidden?audio.silence('hidden'):audio.unsilence('hidden'));

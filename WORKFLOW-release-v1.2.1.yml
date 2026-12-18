@@ -1,0 +1,72 @@
+name: Build & Release Android APK
+on:
+  workflow_dispatch:
+    inputs: {version: {description: Version, required: true, default: '1.2.1'}}
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Install deps (plugin first, Turbo lesson)
+        run: |
+          npm install ./plugins/unity-ads
+          npm install
+      - name: Build web + Capacitor android
+        run: |
+          npm run build
+          [ -d android ] || npx cap add android
+          npx cap sync android
+          sed -i 's/android:screenOrientation="[^"]*"/android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml || true
+          grep -q AD_ID android/app/src/main/AndroidManifest.xml || sed -i 's|</manifest>|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><uses-permission android:name="com.google.android.gms.permission.AD_ID"/></manifest>|' android/app/src/main/AndroidManifest.xml
+      - name: Explicit signing config (fixed keystore) + version from input
+        env:
+          VERSION_NAME: "${{ inputs.version }}"
+        run: |
+          test -f signing/debug.keystore || { echo "MISSING signing/debug.keystore in repo - abort"; exit 1; }
+          export VERSION_CODE=$(echo "$VERSION_NAME" | awk -F. '{print $1*10000+$2*100+$3}')
+          echo "versionName=$VERSION_NAME versionCode=$VERSION_CODE"
+          python3 - <<'PY'
+          import os, re, pathlib
+          p = pathlib.Path("android/app/build.gradle")
+          s = p.read_text()
+          vc, vn = os.environ["VERSION_CODE"], os.environ["VERSION_NAME"]
+          # versionCode / versionName from workflow input (was always 1 / 1.0)
+          s, n1 = re.subn(r"versionCode\s+\d+", f"versionCode {vc}", s, count=1)
+          s, n2 = re.subn(r'versionName\s+"[^"]*"', f'versionName "{vn}"', s, count=1)
+          assert n1 == 1 and n2 == 1, f"version patch failed n1={n1} n2={n2}"
+          # fixed signing config (Sheru lesson: ~/.android/debug.keystore copy is ignored by AGP)
+          if "signingConfigs" not in s:
+              block = '''
+              signingConfigs {
+                  debug {
+                      storeFile file("$rootDir/../signing/debug.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+          '''
+              s, n3 = re.subn(r"(\n\s*buildTypes\s*\{)", block + r"\1", s, count=1)
+              assert n3 == 1, "buildTypes not found"
+          if not re.search(r"debug\s*\{[^}]*signingConfig\s+signingConfigs\.debug", s, re.S):
+              s, n4 = re.subn(r"(buildTypes\s*\{)",
+                  r"\1\n        debug {\n            signingConfig signingConfigs.debug\n        }", s, count=1)
+              assert n4 == 1, "debug buildType insert failed"
+          p.write_text(s)
+          print("patched build.gradle: version + fixed signing OK")
+          PY
+          grep -E "versionCode|versionName|signingConfig|storeFile" android/app/build.gradle
+      - name: Gradle assemble
+        run: |
+          cd android && ./gradlew assembleDebug --stacktrace
+      - name: Publish release
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          APK=$(find android/app/build/outputs -name '*.apk' | head -1)
+          cp "$APK" "BlockBlast-v${{ inputs.version }}.apk"
+          gh release create "v${{ inputs.version }}" "BlockBlast-v${{ inputs.version }}.apk" --title "Block Blast Puzzle v${{ inputs.version }}" --notes "Test build - publish only after Tanvir OK. Fixed signing + versionCode." || gh release upload "v${{ inputs.version }}" "BlockBlast-v${{ inputs.version }}.apk" --clobber

@@ -176,10 +176,6 @@ body.overlay-open #app{display:none!important}
 /* ---------- banner ---------- */
 /* above home/levels (100) so it shows in their reserved 66px bottom
    strip, below popups (110) and settings (120) */
-.adsterra-banner{position:fixed;left:50%;bottom:env(safe-area-inset-bottom);transform:translateX(-50%);width:320px;max-width:100vw;height:50px;z-index:105;overflow:hidden;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center}
-.adsterra-banner.is-visible{visibility:visible;pointer-events:auto}
-.adsterra-banner.is-offscreen{visibility:hidden;pointer-events:none}
-.adsterra-banner iframe{border:0;display:block;max-width:100%}
 
 /* ---------- small / short screens + large fonts ---------- */
 @media (max-width:380px){
